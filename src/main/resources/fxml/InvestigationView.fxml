@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.frauddetection.ui.controller.InvestigationController"
+      spacing="0" style="-fx-background-color: #F8FAFC;">
+
+    <!-- Top Navigation Bar -->
+    <HBox styleClass="top-navbar" alignment="CENTER_LEFT" spacing="16">
+        <Button text="← Back to Admin Console" onAction="#handleBack" styleClass="btn-outline" style="-fx-text-fill: #17365D;"/>
+        <VBox alignment="CENTER_LEFT">
+            <Label fx:id="dossierTitle" text="Forensic Investigation Dossier — Transaction #--" styleClass="navbar-brand"/>
+            <Label text="Forensic analysis, alert details, counterparty profiles, decision workflow, and AI assistant" styleClass="navbar-subtitle"/>
+        </VBox>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button text="↻ Refresh" onAction="#handleRefresh" styleClass="btn-outline" style="-fx-text-fill: #17365D;"/>
+        <Label fx:id="reviewStatusBadge" text="PENDING" styleClass="badge-status-pending"/>
+    </HBox>
+
+    <!-- Main Content Area with Scroll -->
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent; -fx-padding: 20px;">
+        <VBox spacing="18">
+
+            <!-- Success Banner -->
+            <Label fx:id="successBanner" visible="false" managed="false" wrapText="true"
+                   styleClass="alert-success" maxWidth="Infinity"/>
+
+            <!-- Error Banner -->
+            <Label fx:id="errorBanner" visible="false" managed="false" wrapText="true"
+                   styleClass="alert-error" maxWidth="Infinity"/>
+
+            <!-- Loading Indicator -->
+            <HBox fx:id="loadingBox" alignment="CENTER" spacing="10" visible="false" managed="false">
+                <ProgressIndicator maxHeight="24"/>
+                <Label text="Loading forensic telemetry..." styleClass="text-muted"/>
+            </HBox>
+
+            <!-- Row 1: Dual-Column Overview Section (Ledger & Risk Assessment) -->
+            <GridPane hgap="16" vgap="16">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50"/>
+                    <ColumnConstraints percentWidth="50"/>
+                </columnConstraints>
+
+                <!-- Left Column: Transaction Details -->
+                <VBox GridPane.columnIndex="0" styleClass="metric-card" spacing="12">
+                    <Label text="Transaction Ledger Details" styleClass="heading-small"/>
+                    <Separator/>
+
+                    <GridPane vgap="8" hgap="12">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="40"/>
+                            <ColumnConstraints percentWidth="60"/>
+                        </columnConstraints>
+
+                        <Label text="Transaction ID:" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <Label fx:id="lblTxId" text="--" style="-fx-font-weight: bold;" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                        <Label text="Transfer Amount:" styleClass="field-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <Label fx:id="lblAmount" text="₹ --.--" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #17365D;" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                        <Label text="Type &amp; Currency:" styleClass="field-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <Label fx:id="lblTxTypeCurrency" text="TRANSFER (INR)" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                        <Label text="Channel:" styleClass="field-label" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <Label fx:id="lblChannel" text="--" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                        <Label text="Timestamp (UTC):" styleClass="field-label" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                        <Label fx:id="lblTimestamp" text="--" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                    </GridPane>
+                </VBox>
+
+                <!-- Right Column: Dual Risk Metrics & Review Status -->
+                <VBox GridPane.columnIndex="1" styleClass="metric-card" spacing="12">
+                    <Label text="Risk Assessment (Dual Baseline &amp; Current)" styleClass="heading-small"/>
+                    <Separator/>
+
+                    <GridPane vgap="10" hgap="12">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="45"/>
+                            <ColumnConstraints percentWidth="55"/>
+                        </columnConstraints>
+
+                        <Label text="Initial Risk (Immutable):" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <HBox spacing="8" alignment="CENTER_LEFT" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                            <Label fx:id="lblInitialScore" text="-- / 100" style="-fx-font-weight: bold;"/>
+                            <Label fx:id="badgeInitialLevel" text="LOW" styleClass="badge-low-risk"/>
+                        </HBox>
+
+                        <Label text="Current Risk (Mutable):" styleClass="field-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <HBox spacing="8" alignment="CENTER_LEFT" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                            <Label fx:id="lblCurrentScore" text="-- / 100" style="-fx-font-weight: bold;"/>
+                            <Label fx:id="badgeCurrentLevel" text="LOW" styleClass="badge-low-risk"/>
+                        </HBox>
+
+                        <Label text="Review Status:" styleClass="field-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <Label fx:id="lblReviewStatusText" text="--" style="-fx-font-weight: bold;" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                        <Label text="Last Reviewed By:" styleClass="field-label" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <Label fx:id="lblReviewedBy" text="Not yet reviewed" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                        <Label text="Reviewed At (UTC):" styleClass="field-label" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                        <Label fx:id="lblReviewedAt" text="—" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                    </GridPane>
+                </VBox>
+            </GridPane>
+
+            <!-- Row 2: Counterparty Forensic Profiles -->
+            <GridPane hgap="16" vgap="16">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50"/>
+                    <ColumnConstraints percentWidth="50"/>
+                </columnConstraints>
+
+                <!-- Sender Account Card -->
+                <VBox GridPane.columnIndex="0" styleClass="metric-card" spacing="12">
+                    <Label text="Sender Account Forensic Profile" styleClass="heading-small"/>
+                    <Separator/>
+
+                    <GridPane vgap="8" hgap="12">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="40"/>
+                            <ColumnConstraints percentWidth="60"/>
+                        </columnConstraints>
+
+                        <Label text="Account Number:" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <Label fx:id="lblSenderAccount" text="--" style="-fx-font-weight: bold;" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                        <Label text="Customer User ID:" styleClass="field-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <Label fx:id="lblSenderUserId" text="--" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                        <Label text="Current Balance:" styleClass="field-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <Label fx:id="lblSenderBalance" text="₹ --.--" style="-fx-font-weight: bold; -fx-text-fill: #17365D;" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                        <Label text="Account Status:" styleClass="field-label" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <Label fx:id="lblSenderStatus" text="ACTIVE" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                        <Label text="Account-Level Risk:" styleClass="field-label" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                        <HBox spacing="8" alignment="CENTER_LEFT" GridPane.rowIndex="4" GridPane.columnIndex="1">
+                            <Label fx:id="lblSenderAccountRiskScore" text="-- / 100" style="-fx-font-weight: bold;"/>
+                            <Label fx:id="badgeSenderAccountRiskLevel" text="LOW" styleClass="badge-low-risk"/>
+                        </HBox>
+                    </GridPane>
+                </VBox>
+
+                <!-- Recipient Account Card -->
+                <VBox GridPane.columnIndex="1" styleClass="metric-card" spacing="12">
+                    <Label text="Recipient Account Forensic Profile" styleClass="heading-small"/>
+                    <Separator/>
+
+                    <GridPane vgap="8" hgap="12">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="40"/>
+                            <ColumnConstraints percentWidth="60"/>
+                        </columnConstraints>
+
+                        <Label text="Account Number:" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <Label fx:id="lblRecipientAccount" text="--" style="-fx-font-weight: bold;" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                        <Label text="Recipient User ID:" styleClass="field-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <Label fx:id="lblRecipientUserId" text="--" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                        <Label text="Current Balance:" styleClass="field-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <Label fx:id="lblRecipientBalance" text="₹ --.--" style="-fx-font-weight: bold; -fx-text-fill: #17365D;" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                        <Label text="Account Status:" styleClass="field-label" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <Label fx:id="lblRecipientStatus" text="ACTIVE" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                    </GridPane>
+                </VBox>
+            </GridPane>
+
+            <!-- Row 3: Heuristic Rules & Triggered Alert -->
+            <GridPane hgap="16" vgap="16">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50"/>
+                    <ColumnConstraints percentWidth="50"/>
+                </columnConstraints>
+
+                <!-- Flagged Detection Rules Card -->
+                <VBox GridPane.columnIndex="0" styleClass="metric-card" spacing="8">
+                    <Label text="Flagged Heuristic Detection Rules" styleClass="heading-small"/>
+                    <Separator/>
+                    <TextArea fx:id="flaggedRulesText" editable="false" prefRowCount="4" wrapText="true"
+                              style="-fx-font-family: monospace; -fx-font-size: 12px;"/>
+                </VBox>
+
+                <!-- Associated Fraud Alert Card -->
+                <VBox GridPane.columnIndex="1" styleClass="metric-card" spacing="8">
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <Label text="Triggered Fraud Alert" styleClass="heading-small"/>
+                        <Label fx:id="alertSeverityBadge" text="SEVERITY" styleClass="badge-medium-risk"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="alertStatusText" text="Status: Active Unresolved" styleClass="text-muted"/>
+                    </HBox>
+                    <Separator/>
+                    <Label fx:id="alertSummaryLabel" text="Summary: --" style="-fx-font-weight: bold;"/>
+                    <Label fx:id="alertMessageLabel" text="Details: --" wrapText="true"/>
+                    <Label fx:id="alertResolutionLabel" text="" styleClass="text-muted" visible="false" managed="false" wrapText="true"/>
+                </VBox>
+            </GridPane>
+
+            <!-- Row 4: Relevant Sender Transaction History (Velocity & Spending Baseline) -->
+            <VBox styleClass="metric-card" spacing="10">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="Sender Account Relevant Transaction History (Velocity &amp; Spending Baseline)" styleClass="heading-small"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="Recent transfers from this account" styleClass="text-muted"/>
+                </HBox>
+                <TableView fx:id="senderHistoryTable" prefHeight="200" minHeight="160" fixedCellSize="38.0">
+                    <columns>
+                        <TableColumn fx:id="colHistTxId" text="Tx #" prefWidth="70"/>
+                        <TableColumn fx:id="colHistTime" text="Timestamp (UTC)" prefWidth="150"/>
+                        <TableColumn fx:id="colHistRecipient" text="Recipient Account" prefWidth="150"/>
+                        <TableColumn fx:id="colHistAmount" text="Amount" prefWidth="120"/>
+                        <TableColumn fx:id="colHistChannel" text="Channel" prefWidth="110"/>
+                        <TableColumn fx:id="colHistScore" text="Risk Score" prefWidth="95"/>
+                        <TableColumn fx:id="colHistLevel" text="Risk Level" prefWidth="95"/>
+                        <TableColumn fx:id="colHistStatus" text="Review Status" prefWidth="140"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="No prior transaction history found for sender account." styleClass="text-muted"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+
+            <!-- Row 5: Official Decision Recording Panel -->
+            <VBox styleClass="metric-card" spacing="12">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="Administrative Case Resolution &amp; Determination" styleClass="heading-small"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="Enforces atomic persistence and customer-safe notifications" styleClass="text-muted"/>
+                </HBox>
+                <Separator/>
+
+                <Label text="ℹ Note: Selecting 'CONFIRMED_GENUINE' resets ONLY this transaction's current risk score to 0 and level to LOW. Baseline initial risk and account risk are strictly preserved."
+                       styleClass="alert-info" wrapText="true" maxWidth="Infinity"/>
+
+                <GridPane vgap="12" hgap="16">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="25"/>
+                        <ColumnConstraints percentWidth="75"/>
+                    </columnConstraints>
+
+                    <Label text="Official Decision:" styleClass="field-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="decisionComboBox" prefWidth="280" promptText="Select Investigation Decision" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Forensic Notes (Mandatory):" styleClass="field-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextArea fx:id="decisionNotesText" prefRowCount="3" wrapText="true"
+                              promptText="Enter detailed forensic justification, customer contact results, or escalation observations..."
+                              GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <HBox spacing="16" alignment="CENTER_LEFT" GridPane.rowIndex="2" GridPane.columnIndex="1">
+                        <Button fx:id="btnRecordDecision" text="Record Official Decision" onAction="#handleRecordDecision" styleClass="btn-primary"/>
+                        <Label fx:id="decisionFeedbackLabel" text="" styleClass="text-muted"/>
+                    </HBox>
+                </GridPane>
+            </VBox>
+
+            <!-- Row 6: Admin-Only Forensic AI Assistant -->
+            <VBox styleClass="metric-card" spacing="12">
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <Label text="Forensic AI Investigation Assistant" styleClass="heading-small"/>
+                    <Label text="ADMIN-ONLY" styleClass="badge-admin"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="btnAiClear" text="Clear Conversation" onAction="#handleClearAiChat" styleClass="btn-outline"/>
+                </HBox>
+                <Separator/>
+
+                <Label text="Advisory intelligence grounded strictly in database facts. Operates as decision support; cannot determine guilt or modify database records."
+                       styleClass="text-muted" wrapText="true"/>
+
+                <!-- Quick Inquiries Bar -->
+                <HBox alignment="CENTER_LEFT" spacing="8">
+                    <Label text="Quick Inquiries:" style="-fx-font-weight: bold; -fx-font-size: 11px; -fx-text-fill: #17365D;"/>
+                    <Button text="Risk Breakdown" onAction="#handleQuickPromptRisk" styleClass="chip-button"/>
+                    <Button text="Sender Baseline Comparison" onAction="#handleQuickPromptBaseline" styleClass="chip-button"/>
+                    <Button text="Explain Flagged Rules" onAction="#handleQuickPromptRules" styleClass="chip-button"/>
+                    <Button text="Investigation Checklist" onAction="#handleQuickPromptChecklist" styleClass="chip-button"/>
+                </HBox>
+
+                <!-- AI Conversation Box -->
+                <ScrollPane fx:id="aiChatScrollPane" fitToWidth="true" prefHeight="260" maxHeight="320" styleClass="chat-box">
+                    <VBox fx:id="aiChatBox" spacing="10">
+                        <Label text="No dialogue yet. Enter an inquiry or click a quick prompt above." styleClass="text-muted"/>
+                    </VBox>
+                </ScrollPane>
+
+                <!-- AI Thinking Indicator -->
+                <HBox fx:id="aiLoadingBox" alignment="CENTER_LEFT" spacing="10" visible="false" managed="false">
+                    <ProgressIndicator maxHeight="18"/>
+                    <Label text="AI Assistant is evaluating forensic facts..." styleClass="text-muted"/>
+                </HBox>
+
+                <!-- Prompt Input Bar -->
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <TextField fx:id="aiPromptInput" HBox.hgrow="ALWAYS" promptText="Ask the AI assistant about transaction patterns, risk indicators, or investigation steps..."/>
+                    <Button fx:id="btnAiSend" text="Ask Assistant" onAction="#handleSendAiPrompt" styleClass="btn-teal"/>
+                </HBox>
+            </VBox>
+
+            <!-- Row 7: Append-Only Forensic Audit Trail (Investigation Notes) -->
+            <VBox styleClass="metric-card" spacing="10">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="Forensic Audit Trail — Append-Only Investigation Notes" styleClass="heading-small"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="Immutable chronological ledger of investigator findings" styleClass="text-muted"/>
+                </HBox>
+                <TableView fx:id="notesTable" prefHeight="220" minHeight="180" fixedCellSize="38.0">
+                    <columns>
+                        <TableColumn fx:id="colNoteId" text="Note #" prefWidth="70"/>
+                        <TableColumn fx:id="colNoteTime" text="Recorded (UTC)" prefWidth="150"/>
+                        <TableColumn fx:id="colNoteAdmin" text="Investigator ID" prefWidth="160"/>
+                        <TableColumn fx:id="colNoteDecision" text="Decision" prefWidth="150"/>
+                        <TableColumn fx:id="colNoteScoreChange" text="Risk Score (Prev → Upd)" prefWidth="150"/>
+                        <TableColumn fx:id="colNoteContent" text="Forensic Observation Notes" prefWidth="380"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="No investigation notes recorded for this transaction." styleClass="text-muted"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+
+        </VBox>
+    </ScrollPane>
+
+</VBox>

@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.frauddetection.ui.controller.UserDashboardController"
+      spacing="0" style="-fx-background-color: #F8FAFC;">
+
+    <!-- Top Navigation Bar -->
+    <HBox styleClass="top-navbar" alignment="CENTER_LEFT" spacing="16">
+        <VBox alignment="CENTER_LEFT">
+            <Label text="BankGuard AI — Customer Portal" styleClass="navbar-brand"/>
+            <Label fx:id="welcomeLabel" text="Welcome, Customer" styleClass="navbar-subtitle"/>
+        </VBox>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Label fx:id="userBadge" text="USER" styleClass="navbar-user-badge"/>
+        <Button text="Sign Out" onAction="#handleLogout" styleClass="btn-danger"/>
+    </HBox>
+
+    <!-- Main Content Area with Scroll -->
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent; -fx-padding: 20px;">
+        <VBox spacing="20">
+
+            <!-- Error Banner -->
+            <Label fx:id="errorBanner" visible="false" managed="false" wrapText="true"
+                   styleClass="alert-error" maxWidth="Infinity"/>
+
+            <!-- Loading Indicator -->
+            <HBox fx:id="loadingBox" alignment="CENTER" spacing="10" visible="false" managed="false">
+                <ProgressIndicator maxHeight="24"/>
+                <Label text="Refreshing customer account records..." styleClass="text-muted"/>
+            </HBox>
+
+            <!-- Account Summary Cards -->
+            <GridPane hgap="16" vgap="16">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="33.3"/>
+                    <ColumnConstraints percentWidth="33.3"/>
+                    <ColumnConstraints percentWidth="33.4"/>
+                </columnConstraints>
+
+                <!-- Balance Card -->
+                <VBox GridPane.columnIndex="0" styleClass="metric-card" spacing="8">
+                    <Label text="Available Account Balance" styleClass="metric-title"/>
+                    <Label fx:id="balanceLabel" text="₹ --.--" styleClass="metric-value" style="-fx-text-fill: #17365D;"/>
+                    <Label text="Simulated Current Account (INR)" styleClass="metric-subtext"/>
+                </VBox>
+
+                <!-- Account Number Card -->
+                <VBox GridPane.columnIndex="1" styleClass="metric-card" spacing="8">
+                    <Label text="Account Number" styleClass="metric-title"/>
+                    <Label fx:id="accountNumberLabel" text="ACT-INR-••••••" styleClass="metric-value" style="-fx-font-size: 20px;"/>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label fx:id="accountStatusBadge" text="ACTIVE" styleClass="badge-status-active"/>
+                        <Label text="Status: Verified" styleClass="metric-subtext"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Risk Standing Card -->
+                <VBox GridPane.columnIndex="2" styleClass="metric-card" spacing="8">
+                    <Label text="Account Safety Score" styleClass="metric-title"/>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label fx:id="riskScoreLabel" text="-- / 100" styleClass="metric-value"/>
+                        <Label fx:id="riskLevelBadge" text="LOW RISK" styleClass="badge-low-risk"/>
+                    </HBox>
+                    <Label text="Automated heuristic safety evaluation" styleClass="metric-subtext"/>
+                </VBox>
+            </GridPane>
+
+            <!-- Simulated Fund Transfer Card -->
+            <VBox styleClass="metric-card" spacing="12" style="-fx-padding: 16px;">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="Simulated Fund Transfer" styleClass="heading-medium"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="Real-Time Risk Analysis" styleClass="badge-status-active" style="-fx-font-size: 11px;"/>
+                </HBox>
+                <Label text="Initiate a simulated transfer in Indian Rupees (₹) to any verified customer account. Real-time heuristic fraud detection is calculated automatically."
+                       styleClass="text-muted" style="-fx-font-size: 12px;"/>
+
+                <!-- Transfer Status / Result Banner -->
+                <Label fx:id="transferStatusBanner" visible="false" managed="false" wrapText="true" maxWidth="Infinity"/>
+
+                <!-- Transfer Form Fields -->
+                <GridPane hgap="12" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="38.0"/>
+                        <ColumnConstraints percentWidth="24.0"/>
+                        <ColumnConstraints percentWidth="38.0"/>
+                    </columnConstraints>
+
+                    <VBox GridPane.columnIndex="0" spacing="4">
+                        <Label text="Recipient Account Number *" styleClass="field-label"/>
+                        <TextField fx:id="recipientAccountField" promptText="ACT-INR-XXXXXX-XXXXXX" styleClass="text-field"/>
+                    </VBox>
+
+                    <VBox GridPane.columnIndex="1" spacing="4">
+                        <Label text="Amount (INR ₹) *" styleClass="field-label"/>
+                        <TextField fx:id="transferAmountField" promptText="e.g. 15000.00" styleClass="text-field"/>
+                    </VBox>
+
+                    <VBox GridPane.columnIndex="2" spacing="4">
+                        <Label text="Transfer Note / Description" styleClass="field-label"/>
+                        <TextField fx:id="transferDescriptionField" promptText="e.g. Rent payment" styleClass="text-field"/>
+                    </VBox>
+                </GridPane>
+
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <Button fx:id="btnSendTransfer" text="Confirm &amp; Send Transfer" onAction="#handleSendTransfer" styleClass="btn-primary"/>
+                    <Button text="Clear" onAction="#handleClearTransferForm" styleClass="btn-outline"/>
+                    <ProgressIndicator fx:id="transferProgressIndicator" maxHeight="20" visible="false" managed="false"/>
+                </HBox>
+            </VBox>
+
+            <!-- Actions Header -->
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Label text="Recent Transaction History" styleClass="heading-medium"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="↻ Refresh Records" onAction="#loadDashboardData" styleClass="btn-outline"/>
+            </HBox>
+
+            <!-- Customer Transactions Table (Notice: Internal fraud detection rules / flagged_rules are omitted!) -->
+            <TableView fx:id="transactionTable" prefHeight="280" minHeight="200" maxHeight="340" fixedCellSize="38.0">
+                <columns>
+                    <TableColumn fx:id="colTxId" text="Ref #" prefWidth="80"/>
+                    <TableColumn fx:id="colTxTime" text="Date &amp; Time (UTC)" prefWidth="160"/>
+                    <TableColumn fx:id="colTxDirection" text="Type" prefWidth="100"/>
+                    <TableColumn fx:id="colTxCounterparty" text="Counterparty Account" prefWidth="150"/>
+                    <TableColumn fx:id="colTxAmount" text="Amount (INR)" prefWidth="130"/>
+                    <TableColumn fx:id="colTxChannel" text="Channel" prefWidth="120"/>
+                    <TableColumn fx:id="colTxScore" text="Risk Score" prefWidth="90"/>
+                    <TableColumn fx:id="colTxLevel" text="Risk Rating" prefWidth="100"/>
+                    <TableColumn fx:id="colTxStatus" text="Review Status" prefWidth="140"/>
+                </columns>
+                <placeholder>
+                    <Label text="No transactions recorded yet." styleClass="text-muted"/>
+                </placeholder>
+            </TableView>
+
+            <!-- In-App Customer Notifications -->
+            <VBox spacing="10">
+                <Label text="Account Notifications &amp; Alerts" styleClass="heading-medium"/>
+                <TableView fx:id="notificationTable" prefHeight="180" minHeight="150" maxHeight="240" fixedCellSize="38.0">
+                    <columns>
+                        <TableColumn fx:id="colNotifType" text="Type" prefWidth="150"/>
+                        <TableColumn fx:id="colNotifTitle" text="Title" prefWidth="180"/>
+                        <TableColumn fx:id="colNotifMessage" text="Message" prefWidth="380"/>
+                        <TableColumn fx:id="colNotifTime" text="Received (UTC)" prefWidth="150"/>
+                        <TableColumn fx:id="colNotifStatus" text="Status" prefWidth="80"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="No notifications in your inbox." styleClass="text-muted"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+
+        </VBox>
+    </ScrollPane>
+
+</VBox>
+

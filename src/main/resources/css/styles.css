@@ -1,0 +1,476 @@
+/* ==========================================================================
+   BANKING APPLICATION DESIGN SYSTEM — LIGHT MODE ONLY
+   Primary Navy:  #17365D
+   Teal Accent:   #0F9D9A
+   Light Blue:    #EAF3F8
+   Background:    #F8FAFC
+   Low Risk:      Green (#059669)
+   Medium Risk:   Orange (#D97706)
+   High Risk:     Red (#DC2626)
+   ========================================================================== */
+
+/* Root / Global Defaults */
+.root {
+    -fx-font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Roboto", sans-serif;
+    -fx-background-color: #F8FAFC;
+    -fx-font-size: 13px;
+    -fx-text-fill: #1E293B;
+}
+
+/* Base Surfaces */
+.surface-white {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 8px;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.05), 8, 0, 0, 2);
+}
+
+.surface-light-blue {
+    -fx-background-color: #EAF3F8;
+    -fx-background-radius: 8px;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+}
+
+/* Typography */
+.heading-large {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #17365D;
+}
+
+.heading-medium {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #17365D;
+}
+
+.heading-small {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #334155;
+}
+
+.text-muted {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 12px;
+}
+
+.text-navy {
+    -fx-text-fill: #17365D;
+}
+
+.text-teal {
+    -fx-text-fill: #0F9D9A;
+    -fx-font-weight: bold;
+}
+
+/* Metric / Summary Cards */
+.metric-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10px;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 10px;
+    -fx-border-width: 1px;
+    -fx-padding: 16px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.04), 8, 0, 0, 2);
+}
+
+.metric-title {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #64748B;
+    -fx-text-transform: uppercase;
+}
+
+.metric-value {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #17365D;
+}
+
+.metric-subtext {
+    -fx-font-size: 11px;
+    -fx-text-fill: #94A3B8;
+}
+
+/* Header & Navigation Bar */
+.top-navbar {
+    -fx-background-color: #17365D;
+    -fx-padding: 14px 24px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.12), 10, 0, 0, 3);
+}
+
+.navbar-brand {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+}
+
+.navbar-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #93C5FD;
+}
+
+.navbar-user-badge {
+    -fx-background-color: rgba(255, 255, 255, 0.15);
+    -fx-background-radius: 20px;
+    -fx-padding: 6px 14px;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+/* Primary Button (Navy) */
+.btn-primary {
+    -fx-background-color: #17365D;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 18px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(23, 54, 93, 0.2), 4, 0, 0, 2);
+}
+
+.btn-primary:hover {
+    -fx-background-color: #1F497D;
+}
+
+.btn-primary:pressed {
+    -fx-background-color: #102642;
+}
+
+/* Teal Accent Button */
+.btn-teal {
+    -fx-background-color: #0F9D9A;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 18px;
+    -fx-cursor: hand;
+}
+
+.btn-teal:hover {
+    -fx-background-color: #0D8684;
+}
+
+/* Outline / Secondary Button */
+.btn-outline {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #17365D;
+    -fx-border-color: #17365D;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-padding: 7px 16px;
+    -fx-cursor: hand;
+}
+
+.btn-outline:hover {
+    -fx-background-color: #EAF3F8;
+}
+
+/* Danger / Logout Button */
+.btn-danger {
+    -fx-background-color: #EF4444;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-background-radius: 6px;
+    -fx-padding: 6px 14px;
+    -fx-cursor: hand;
+}
+
+.btn-danger:hover {
+    -fx-background-color: #DC2626;
+}
+
+/* Link Style Button */
+.btn-link {
+    -fx-background-color: transparent;
+    -fx-text-fill: #0F9D9A;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-underline: true;
+    -fx-cursor: hand;
+    -fx-padding: 4px 6px;
+}
+
+.btn-link:hover {
+    -fx-text-fill: #17365D;
+}
+
+/* Form Controls */
+.text-field, .password-field {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 9px 12px;
+    -fx-font-size: 13px;
+    -fx-text-fill: #1E293B;
+}
+
+.text-field:focused, .password-field:focused {
+    -fx-border-color: #17365D;
+    -fx-border-width: 1.5px;
+    -fx-effect: dropshadow(gaussian, rgba(23, 54, 93, 0.15), 4, 0, 0, 0);
+}
+
+.field-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #334155;
+}
+
+/* Risk Badges */
+.badge-low-risk {
+    -fx-background-color: #DEF7EC;
+    -fx-text-fill: #03543F;
+    -fx-border-color: #31C48D;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-padding: 3px 10px;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+}
+
+.badge-medium-risk {
+    -fx-background-color: #FEF3C7;
+    -fx-text-fill: #92400E;
+    -fx-border-color: #F59E0B;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-padding: 3px 10px;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+}
+
+.badge-high-risk {
+    -fx-background-color: #FEE2E2;
+    -fx-text-fill: #991B1B;
+    -fx-border-color: #EF4444;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-padding: 3px 10px;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+}
+
+.badge-status-active {
+    -fx-background-color: #CCFBF1;
+    -fx-text-fill: #115E59;
+    -fx-border-color: #0F9D9A;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-padding: 3px 10px;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+}
+
+.badge-status-pending {
+    -fx-background-color: #E2E8F0;
+    -fx-text-fill: #475569;
+    -fx-border-color: #94A3B8;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-padding: 3px 10px;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+}
+
+/* Alert Banners */
+.alert-error {
+    -fx-background-color: #FEE2E2;
+    -fx-border-color: #EF4444;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 10px 14px;
+    -fx-text-fill: #991B1B;
+    -fx-font-size: 12px;
+}
+
+.alert-success {
+    -fx-background-color: #DEF7EC;
+    -fx-border-color: #31C48D;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 10px 14px;
+    -fx-text-fill: #03543F;
+    -fx-font-size: 12px;
+}
+
+.alert-info {
+    -fx-background-color: #EAF3F8;
+    -fx-border-color: #0F9D9A;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 10px 14px;
+    -fx-text-fill: #17365D;
+    -fx-font-size: 12px;
+}
+
+.alert-warning {
+    -fx-background-color: #FEF3C7;
+    -fx-border-color: #F59E0B;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 10px 14px;
+    -fx-text-fill: #92400E;
+    -fx-font-size: 12px;
+}
+
+/* TableView Styling */
+.table-view {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-table-cell-border-color: #F1F5F9;
+    -fx-cell-size: 38px;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #EAF3F8;
+    -fx-background-radius: 6px 6px 0 0;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-padding: 8px 10px;
+    -fx-border-color: transparent;
+    -fx-size: 38px;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #17365D;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.table-row-cell {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #F1F5F9;
+    -fx-border-width: 0 0 1px 0;
+    -fx-padding: 0;
+    -fx-cell-size: 38px;
+    -fx-pref-height: 38px;
+    -fx-min-height: 38px;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #F8FAFC;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #F1F5F9;
+    -fx-cursor: hand;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #E2E8F0;
+    -fx-text-fill: #17365D;
+}
+
+.table-cell {
+    -fx-padding: 0 10px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-font-size: 13px;
+    -fx-text-fill: #1E293B;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 13px;
+    -fx-padding: 16px;
+    -fx-alignment: CENTER;
+}
+
+/* Scrollbars */
+.scroll-bar:vertical, .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical .thumb, .scroll-bar:horizontal .thumb {
+    -fx-background-color: #CBD5E1;
+    -fx-background-radius: 4px;
+}
+
+/* ==========================================================================
+   STAGE 7 — FORENSIC INVESTIGATION & AI ASSISTANT STYLING
+   ========================================================================== */
+
+.badge-admin {
+    -fx-background-color: #17365D;
+    -fx-text-fill: #FFFFFF;
+    -fx-border-color: #0F9D9A;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-padding: 3px 10px;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+}
+
+.chat-box {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 12px;
+}
+
+.chat-bubble-user {
+    -fx-background-color: #EAF3F8;
+    -fx-border-color: #17365D;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 10px 14px;
+    -fx-border-width: 1px;
+}
+
+.chat-bubble-ai {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #0F9D9A;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 12px 16px;
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.04), 4, 0, 0, 1);
+}
+
+.chat-bubble-notice {
+    -fx-background-color: #FEF3C7;
+    -fx-border-color: #F59E0B;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 10px 14px;
+    -fx-border-width: 1px;
+}
+
+.chip-button {
+    -fx-background-color: #EAF3F8;
+    -fx-text-fill: #17365D;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 14px;
+    -fx-background-radius: 14px;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 4px 10px;
+    -fx-cursor: hand;
+}
+
+.chip-button:hover {
+    -fx-background-color: #0F9D9A;
+    -fx-text-fill: #FFFFFF;
+    -fx-border-color: #0F9D9A;
+}
+
+

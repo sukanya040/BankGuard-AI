@@ -1,0 +1,22 @@
+# ==============================================================================
+# Application Configuration Template (DO NOT STORE ACTUAL SECRETS HERE)
+# Supply actual development or production secrets via SYSTEM ENVIRONMENT VARIABLES:
+#   MYSQL_HOST, MYSQL_PORT, MYSQL_DATABASE, MYSQL_USERNAME, MYSQL_PASSWORD
+# ==============================================================================
+
+# MySQL Database Connection Settings
+mysql.host=${MYSQL_HOST:localhost}
+mysql.port=${MYSQL_PORT:3306}
+mysql.database=${MYSQL_DATABASE:transaction_fraud_db}
+mysql.username=${MYSQL_USERNAME:fraud_app_user}
+mysql.password=${MYSQL_PASSWORD:}
+
+# HikariCP Connection Pool Settings
+db.pool.maximumPoolSize=10
+db.pool.minimumIdle=2
+db.pool.idleTimeout=30000
+db.pool.connectionTimeout=20000
+db.pool.maxLifetime=1800000
+
+# Optional Direct JDBC URL (overrides individual host/port settings if specified)
+# db.url=jdbc:mysql://localhost:3306/transaction_fraud_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8

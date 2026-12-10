@@ -1,0 +1,21 @@
+# Target build directory
+target/
+*.war
+*.jar
+
+# IDE & Editor files
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# Sensitive local configurations (passwords, keys)
+.env
+local.properties
+
+# OS files
+Thumbs.db
+.DS_Store
+src/main/resources/application.properties

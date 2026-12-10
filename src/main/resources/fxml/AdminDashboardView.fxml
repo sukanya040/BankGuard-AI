@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.frauddetection.ui.controller.AdminDashboardController"
+      spacing="0" style="-fx-background-color: #F8FAFC;">
+
+    <!-- Top Navigation Bar -->
+    <HBox styleClass="top-navbar" alignment="CENTER_LEFT" spacing="16">
+        <VBox alignment="CENTER_LEFT">
+            <Label text="BankGuard AI — Security Operations Console" styleClass="navbar-brand"/>
+            <Label fx:id="adminLabel" text="Investigator Portal" styleClass="navbar-subtitle"/>
+        </VBox>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Label text="ADMINISTRATOR" styleClass="navbar-user-badge" style="-fx-background-color: #0F9D9A;"/>
+        <Button text="Sign Out" onAction="#handleLogout" styleClass="btn-danger"/>
+    </HBox>
+
+    <!-- Main Content Area with Scroll -->
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent; -fx-padding: 20px;">
+        <VBox spacing="20">
+
+            <!-- Error Banner -->
+            <Label fx:id="errorBanner" visible="false" managed="false" wrapText="true"
+                   styleClass="alert-error" maxWidth="Infinity"/>
+
+            <!-- Loading Indicator -->
+            <HBox fx:id="loadingBox" alignment="CENTER" spacing="10" visible="false" managed="false">
+                <ProgressIndicator maxHeight="24"/>
+                <Label text="Querying database metrics and investigation queue..." styleClass="text-muted"/>
+            </HBox>
+
+            <!-- Dashboard Summary Metrics (6 Cards Grid) -->
+            <GridPane hgap="14" vgap="14">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="33.33"/>
+                    <ColumnConstraints percentWidth="33.33"/>
+                    <ColumnConstraints percentWidth="33.34"/>
+                </columnConstraints>
+
+                <!-- Row 0, Card 1: Total Transactions -->
+                <VBox GridPane.rowIndex="0" GridPane.columnIndex="0" styleClass="metric-card" spacing="4">
+                    <Label text="Total Transactions" styleClass="metric-title"/>
+                    <Label fx:id="lblTotalTransactions" text="--" styleClass="metric-value"/>
+                    <Label text="Ledger transfers processed" styleClass="metric-subtext"/>
+                </VBox>
+
+                <!-- Row 0, Card 2: Pending Fraud Alerts -->
+                <VBox GridPane.rowIndex="0" GridPane.columnIndex="1" styleClass="metric-card" spacing="4">
+                    <Label text="Pending Fraud Alerts" styleClass="metric-title"/>
+                    <Label fx:id="lblUnresolvedAlerts" text="--" styleClass="metric-value" style="-fx-text-fill: #D97706;"/>
+                    <Label text="Awaiting investigator review" styleClass="metric-subtext"/>
+                </VBox>
+
+                <!-- Row 0, Card 3: High-Risk Transactions -->
+                <VBox GridPane.rowIndex="0" GridPane.columnIndex="2" styleClass="metric-card" spacing="4">
+                    <Label text="High-Risk Transactions" styleClass="metric-title"/>
+                    <Label fx:id="lblHighRiskTransactions" text="--" styleClass="metric-value" style="-fx-text-fill: #DC2626;"/>
+                    <Label text="Current risk score &gt;= 60" styleClass="metric-subtext"/>
+                </VBox>
+
+                <!-- Row 1, Card 4: Under-Investigation Cases -->
+                <VBox GridPane.rowIndex="1" GridPane.columnIndex="0" styleClass="metric-card" spacing="4">
+                    <Label text="Under Investigation" styleClass="metric-title"/>
+                    <Label fx:id="lblUnderInvestigationCases" text="--" styleClass="metric-value" style="-fx-text-fill: #2563EB;"/>
+                    <Label text="Active forensic inquiries" styleClass="metric-subtext"/>
+                </VBox>
+
+                <!-- Row 1, Card 5: Confirmed Fraud Cases -->
+                <VBox GridPane.rowIndex="1" GridPane.columnIndex="1" styleClass="metric-card" spacing="4">
+                    <Label text="Confirmed Fraud Cases" styleClass="metric-title"/>
+                    <Label fx:id="lblConfirmedFraudCases" text="--" styleClass="metric-value" style="-fx-text-fill: #991B1B;"/>
+                    <Label text="Verified malicious transfers" styleClass="metric-subtext"/>
+                </VBox>
+
+                <!-- Row 1, Card 6: Confirmed Genuine Cases -->
+                <VBox GridPane.rowIndex="1" GridPane.columnIndex="2" styleClass="metric-card" spacing="4">
+                    <Label text="Confirmed Genuine Cases" styleClass="metric-title"/>
+                    <Label fx:id="lblConfirmedGenuineCases" text="--" styleClass="metric-value" style="-fx-text-fill: #059669;"/>
+                    <Label text="Cleared &amp; risk reset to zero" styleClass="metric-subtext"/>
+                </VBox>
+            </GridPane>
+
+            <!-- Hidden/Preserved Total Accounts for Compatibility -->
+            <Label fx:id="lblTotalAccounts" visible="false" managed="false" text="--"/>
+
+            <!-- Fraud Alerts Management Header & Actions -->
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <VBox spacing="2">
+                    <Label text="Forensic Investigation Queue — Fraud Alerts" styleClass="heading-medium"/>
+                    <Label text="Elevated transactions requiring risk review and triage" styleClass="text-muted"/>
+                </VBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <CheckBox fx:id="filterUnresolvedOnly" text="Unresolved Only" selected="true" onAction="#loadAdminData"/>
+                <Button text="↻ Refresh Queue" onAction="#loadAdminData" styleClass="btn-outline"/>
+                <Button fx:id="investigateButton" text="🔍 Investigate Selected" onAction="#handleInvestigate"
+                        styleClass="btn-primary" disable="true"/>
+            </HBox>
+
+            <!-- Fraud Alerts Table -->
+            <TableView fx:id="alertsTable" prefHeight="420" minHeight="300" fixedCellSize="38.0">
+                <columns>
+                    <TableColumn fx:id="colAlertTxId" text="Tx Ref #" prefWidth="80"/>
+                    <TableColumn fx:id="colAlertSender" text="Sender Account" prefWidth="160"/>
+                    <TableColumn fx:id="colAlertRecipient" text="Recipient Account" prefWidth="160"/>
+                    <TableColumn fx:id="colAlertAmount" text="Amount" prefWidth="110"/>
+                    <TableColumn fx:id="colAlertScore" text="Risk Score" prefWidth="90"/>
+                    <TableColumn fx:id="colAlertSeverity" text="Risk Level" prefWidth="100"/>
+                    <TableColumn fx:id="colAlertReviewStatus" text="Review Status" prefWidth="140"/>
+                    <TableColumn fx:id="colAlertCreated" text="Triggered (UTC)" prefWidth="150"/>
+                    <TableColumn fx:id="colAlertSummary" text="Summary" prefWidth="220"/>
+                    <TableColumn fx:id="colAlertStatus" text="Alert State" prefWidth="110"/>
+                    <TableColumn fx:id="colAlertId" text="Alert #" prefWidth="70" visible="false"/>
+                    <TableColumn fx:id="colAlertMessage" text="Details" prefWidth="100" visible="false"/>
+                </columns>
+                <placeholder>
+                    <Label text="No alerts found matching current filter." styleClass="text-muted"/>
+                </placeholder>
+            </TableView>
+
+        </VBox>
+    </ScrollPane>
+
+</VBox>
+
